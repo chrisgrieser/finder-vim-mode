@@ -37,20 +37,19 @@ ranger.
 - **`:help`** Press `?` in Finder to display the cheat sheet above. Generally,
   everything in brackets only applies to the uppercase version of the key.
 - **Move**: `m` marks the current selection as "to be moved." The next
-  paste-operation `p` moves the files. A move can be aborted via `esc`.
+  paste-operation via `p` moves the files. A move can be aborted via `esc`.
 - **Cross-move**: If you have *exactly* two Finder windows open, `x` moves the
   selection to the other window, and `X` copies the selection to the other
   window.
 - **Context-menu**: Can be opened with `c` and navigated via `hjkl`. Press
-  `esc`, `q`, or `c` to close the context-menu.
+  `esc`, or `q`.
 - **Find mode** is triggered via `f`, works similar to `f` in vim, expecting
   another character afterward. For example, `fh` jumps to the next file that
   starts with the letter `h`.
 - **Toggle `-bkp` suffix**: Add suffix `-bkp` to the file. If it already has
   such a suffix, remove it. Useful for debugging as well.
-- **`Tab`** goes to the next file in alphabetical order, *even when the view is
-  not sorted alphabetically.* (This is actually a built-in feature of Finder,
-  but worth mentioning since barely anyone knows about it.)
+- **`t`/`T`** goes to the next/previous file in alphabetical order, *even when
+  the view is not sorted alphabetically.*
 - **Copy/Paste file content:** `Y` copies the content of the selected file,
   while `P` pastes text from the clipboard into the selected file (appending).
 
@@ -85,16 +84,19 @@ Preferred Languages`)
     ```
 
 2. Activate the plugin: `Import` → `Enable`
+
 3. *Karabiner users:* If you already use Karabiner and have another modification
    affecting the `Capslock` key, the other modification must come **below** the
    *Finder Vim Mode* in the list of modifications. (Karabiner prioritizes
    modifications further on top of the list.)
    <!-- LTeX: enabled=false -->
+
 4. *Alfred users:* In [the Appearance
    Options](https://www.alfredapp.com/help/appearance/#options), you need to set
    the `Focusing` behavior to `Compatibility Mode` for Karabiner to detect
    Alfred being active.
    <!-- LTeX: enabled=true -->
+
 5. *Spotlight/Raycast users:* You need to install the Spotlight add-on. The
    add-on has to be **above** the Finder Vim Mode in Karabiner's list of
    modifications.
@@ -111,8 +113,8 @@ available is to disable the sound added to various file operations. (Regular
 Finder sounds like for trashing a file are not affected and must be disabled in
 the System Settings.)
 
-To do so, you need to set the [Karabiner environment
-variable](https://karabiner-elements.pqrs.org/docs/help/advanced-topics/set-environment-variables/)
+To do so, you need to set the
+[Karabiner environment variable](https://karabiner-elements.pqrs.org/docs/help/advanced-topics/set-environment-variables/)
 `FINDER_VIM_MODE_NO_SOUND=true`.
 
 ```bash
@@ -149,8 +151,8 @@ mechanisms, this plugin has some limitations:
   In that case, you can press `esc` to get back to Normal Mode.
 - File selection dialogues from other apps (for example to upload a file in the
   browser) are not supported.
-- Unfortunately, it is __not possible to have a `vimrc` or to let the user
-  configure the keybindings__ themselves in any way, at least not with a
+- Unfortunately, it is **not possible to have a `vimrc` or to let the user
+  configure the keybindings** themselves in any way, at least not with a
   Karabiner-plugin. If you want to rebind keys, you have to change the
   respective key manually in the JSON file.
 - If you have set **custom keybindings for Finder**, they can potentially
@@ -160,15 +162,15 @@ mechanisms, this plugin has some limitations:
 
 ## Build
 Karabiner plugins are essentially hotkey configurations in form of a JSON file.
-The amount of configurations for this plugin is rather large; the
-resulting JSON file is \~8000 lines of code. To make that amount manageable,
-this plugin is written in YAML where features such as [anchors and
-aliases](https://www.linode.com/docs/guides/yaml-anchors-aliases-overrides-extensions/)
+The amount of configurations for this plugin is rather large; the resulting JSON
+file is \~8000 lines of code. To make that amount manageable, this plugin is
+written in YAML where features such as
+[anchors and aliases](https://www.linode.com/docs/guides/yaml-anchors-aliases-overrides-extensions/)
 reduce the lines of code to \~1300.
 
 If you want to fork/customize this plugin, it is recommended to work with the
-YAML file and "compile" it to the [JSON required by
-Karabiner](https://karabiner-elements.pqrs.org/docs/json/complex-modifications-manipulator-definition/).
+YAML file and "compile" it to the
+[JSON required by Karabiner](https://karabiner-elements.pqrs.org/docs/json/complex-modifications-manipulator-definition/).
 You can do so with [yq](https://github.com/mikefarah/yq):
 
 ```bash
@@ -177,7 +179,8 @@ yq --output-format=json 'explode(.)' finder-vim.yaml > finder-vim.json
 ```
 
 ## Credits
-- The cheat sheet has been created with <http://www.keyboard-layout-editor.com/>.
+- The cheat sheet has been created with
+  <http://www.keyboard-layout-editor.com/>.
 - The notification script is a modified version of the [Notificator by Vítor
   Galvão](https://github.com/vitorgalvao/notificator).
 
