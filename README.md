@@ -138,8 +138,8 @@ Support/org.pqrs/config/karabiner_environment`.
 
 ## Updates
 Unfortunately, Karabiner has no mechanism for auto-updating plugins. Therefore,
-you have to install updates manually by rerunning the code above. You can check
-the last commit date to see whether there has been an update:
+you have to install updates manually by rerunning the installation code. You can
+check the last commit date to see whether there has been an update:
 
 ![Last commit shield](https://img.shields.io/github/last-commit/chrisgrieser/finder-vim-mode?style=plastic)
 
@@ -148,7 +148,7 @@ Since Karabiner plugins are only hotkey re-mappings without proper scripting
 mechanisms, this plugin has some limitations:
 - Only **List view** is supported.
 - If you **use the mouse to click buttons**, you can end up in the wrong mode.
-  In that case, you can press `esc` to get back to Normal Mode.
+  In that case press `esc` to get back to Normal Mode.
 - File selection dialogues from other apps (for example to upload a file in the
   browser) are not supported.
 - Unfortunately, it is **not possible to have a `vimrc` or to let the user
@@ -156,7 +156,7 @@ mechanisms, this plugin has some limitations:
   Karabiner-plugin. If you want to rebind keys, you have to change the
   respective key manually in the JSON file.
 - If you have set **custom keybindings for Finder**, they can potentially
-  interfere. It is therefore recommended to unset them.
+  interfere.
 - The plugin has been tested with the **US and German keyboard layout**. It
   should mostly also work for other layouts.
 
@@ -166,7 +166,7 @@ The amount of configurations for this plugin is rather large; the resulting JSON
 file is \~8000 lines of code. To make that amount manageable, this plugin is
 written in YAML where features such as
 [anchors and aliases](https://www.linode.com/docs/guides/yaml-anchors-aliases-overrides-extensions/)
-reduce the lines of code to \~1300.
+reduce the lines of code to \~1200.
 
 If you want to fork/customize this plugin, it is recommended to work with the
 YAML file and "compile" it to the
@@ -179,10 +179,7 @@ yq --output-format=json 'explode(.)' finder-vim.yaml > finder-vim.json
 ```
 
 ## Credits
-- The cheat sheet has been created with
-  <http://www.keyboard-layout-editor.com/>.
-- The notification script is a modified version of the [Notificator by Vítor
-  Galvão](https://github.com/vitorgalvao/notificator).
+The cheat sheet has been created with <http://www.keyboard-layout-editor.com/>.
 
 ## About the developer
 In my day job, I am a sociologist studying the social mechanisms underlying the
